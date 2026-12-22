@@ -54,8 +54,7 @@ Hepsi 22 Aralık 2026'da baştan sona (bağlantı, çözme, ses seviyesi, şark�
 ## Gerekenler
 
 * GTA VI'ın **Xbox Series sürümü 1.0.2.1**, PC'de .asi dosyası yükleyen bir runtime ile (VODKA, larp, YOTIKZ ...).
-  [GTA VI Spotify Radio](https://github.com/c4k3ss/GTA-VI-Spotify-Radio) hangi runtime'da çalışıyorsa bu da çalışır;
-  denenen: **VODKA 0.9.0**. Oyunun başka bir sürümünde mod hiçbir şeyi değiştirmez, sadece log'a yazar.
+  Denenen: **VODKA 0.9.0**. Oyunun başka bir sürümünde mod hiçbir şeyi değiştirmez, sadece log'a yazar.
 * **Windows 11** ve internet bağlantısı.
 * Başka bir şey kurmana gerek yok: Rust, Visual Studio ya da Windows SDK sadece modu kendin derlemek istersen gerekir.
 
@@ -66,9 +65,7 @@ Hepsi 22 Aralık 2026'da baştan sona (bağlantı, çözme, ses seviyesi, şark�
 2. Oyunu kapat.
 3. Zip'in içindeki `tr_radio.asi` dosyasını runtime'ın **`mods`** klasörüne koy (VODKA'da
    `vodka-win64\mods`; yoksa oluştur). Bir .asi yükleyici kullanıyorsan (VISE, ViceASI) onun klasörüne.
-4. **`vi_radio.asi` (Spotify modu) aynı klasördeyse onu başka bir klasöre taşı.** İkisi oyunun aynı yerlerini
-   değiştirdiği için birlikte çalışmaz: ikisi birden varsa biri boşta kalır.
-5. Oyunu aç, arabaya bin, radyo çarkından **TR Radyo**'yu seç.
+4. Oyunu aç, arabaya bin, radyo çarkından **TR Radyo**'yu seç.
 
 İlk açılışta `mods` klasörüne `tr_radio.toml` (ayarlar) ve `tr_radio.log` (ne yaptığı) yazılır.
 
@@ -111,8 +108,9 @@ logo = açık                         # radyo logoları çarkta
 
 ## Sorun çözme
 
-* **Çarkta TR Radyo yok:** `tr_radio.log`'a bak. "already active" yazıyorsa `vi_radio.asi` hâlâ `mods`
-  klasöründe. "unsupported game build" yazıyorsa oyunun sürümü 1.0.2.1 değil.
+* **Çarkta TR Radyo yok:** `tr_radio.log`'a bak. "already active" yazıyorsa `mods` klasöründe çarka aynı
+  şekilde istasyon ekleyen başka bir mod var (`vi_radio.asi`): onu klasörden çıkar. "unsupported game build"
+  yazıyorsa oyunun sürümü 1.0.2.1 değil.
 * **TR Radyo var ama ses yok:** çarkta "Bağlanıyor…" ya da "Bağlantı koptu" yazıyorsa radyonun sunucusuna
   ulaşılamıyor: internet bağlantına bak, başka radyoya geç. Bir radyo hep çalmıyorsa log'da sebebi yazar.
 * **Ses çok kısık ya da yüksek:** `ses_db` ile ayarla (ör. `ses_db = 3`).
@@ -122,10 +120,9 @@ logo = açık                         # radyo logoları çarkta
 
 ## Nasıl çalışır
 
-Çarka istasyon ekleme, istasyon adı, şarkı adı, simge, sesin oyunun ses oynatıcılarına verilmesi ve arabada dans
-c4k3ss'in [GTA VI Spotify Radio](https://github.com/c4k3ss/GTA-VI-Spotify-Radio) modunun kodudur (MIT lisansı, bkz.
-`LICENSE`); oyunla ilgili hiçbir kısım değiştirilmedi. Spotify bağlantısı, ses yakalama ve kendi kendini güncelleme
-yerine:
+Oyunla ilgili kısım (çarka istasyon ekleme, istasyon adı, şarkı adı, simge, sesin oyunun ses oynatıcılarına
+verilmesi, arabada dans) MIT lisanslı açık kaynak bir GTA VI modundan alındı, değiştirilmeden (bkz. `LICENSE`).
+Radyo tarafı:
 
 * `net.rs`: yayın WinHTTP ile okunur (Windows'un kendi TLS ve proxy ayarları).
 * `icy.rs`: yayının içindeki şarkı adları (ICY StreamTitle; UTF-8 ve Windows-1254 Türkçe karakterler).
@@ -162,12 +159,12 @@ cargo test --release --lib live_lookups -- --ignored --nocapture
 
 TR Radyo puts Turkish internet radio stations (Virgin Radio Türkiye, Radyo 45'lik, Süper FM, Joy Türk, Metro FM,
 Power FM and more) on GTA VI's radio wheel as one station, played through the game's own audio at the game's
-loudness, with song titles and station logos. Switch stations with d-pad left + B / X or Page Down / Page Up. Built
-on c4k3ss's GTA VI Spotify Radio (same requirements: the Xbox Series build 1.0.2.1 on a PC runtime); install by
-putting `tr_radio.asi` in the runtime's `mods` folder in place of `vi_radio.asi`.
+loudness, with song titles and station logos. Switch stations with d-pad left + B / X or Page Down / Page Up.
+Needs the Xbox Series build 1.0.2.1 on a PC runtime that loads .asi files; install by putting `tr_radio.asi` in the
+runtime's `mods` folder.
 
 ## Lisans
 
-[MIT](LICENSE). Oyunla ilgili kod © c4k3ss (GTA VI Spotify Radio). Rockstar Games, Take-Two Interactive, Spotify ya
+[MIT](LICENSE). Oyunla ilgili kodun telifi c4k3ss'e aittir (bkz. `LICENSE`). Rockstar Games, Take-Two Interactive ya
 da radyo kuruluşlarıyla bir bağı yoktur. Oyun dosyası, radyo yayını ya da radyo logosu içermez: yayınlar ve logolar
 oyun açıkken radyoların kendi adreslerinden çekilir.
