@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/icon.png" alt="TR Radyo" width="160"></p>
+<p align="center"><img src="docs/images/logo.jpg" alt="TR Radyo" width="220"></p>
 
 <h1 align="center">TR Radyo</h1>
 
