@@ -5,6 +5,11 @@
 <h4 align="center">GTA VI'ın radyo çarkında Türk radyoları: canlı yayın, oyunun kendi sesinden</h4>
 
 <p align="center">
+  <a href="https://youtu.be/wh-Ll64VfUQ"><img src="docs/images/video.jpg" alt="TR Radyo oyunda: videoyu izle" width="560"></a><br>
+  <a href="https://youtu.be/wh-Ll64VfUQ">▶ Oyunda nasıl göründüğünü izle (YouTube)</a>
+</p>
+
+<p align="center">
   <a href="#radyolar">Radyolar</a> •
   <a href="#kurulum">Kurulum</a> •
   <a href="#kullanım">Kullanım</a> •
