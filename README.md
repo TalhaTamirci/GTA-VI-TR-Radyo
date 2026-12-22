@@ -12,7 +12,7 @@
 <p align="center">
   <a href="#radyolar">Radyolar</a> •
   <a href="#kurulum">Kurulum</a> •
-  <a href="#kullanım">Kullanım</a> •
+  <a href="#radyo-nasıl-değiştirilir">Radyo değiştirme</a> •
   <a href="#ayarlar">Ayarlar</a> •
   <a href="#sorun-çözme">Sorun çözme</a> •
   <a href="#derleme">Derleme</a>
@@ -21,6 +21,22 @@
 Radyo çarkına **TR Radyo** adında bir istasyon eklenir. Seçince internetten canlı Türk radyosu çalar; arabanın
 hoparlöründen, oyunun radyo ses ayarıyla, oyunun kendi radyolarıyla aynı ses seviyesinde. Çarkta radyonun adı, o an
 çalan şarkı ve radyonun logosu görünür.
+
+## Radyo nasıl değiştirilir
+
+Çarktan **TR Radyo**'yu seç. Radyolar arasında geçmek için (TR Radyo çalarken):
+
+| | Sonraki radyo | Önceki radyo |
+| --- | --- | --- |
+| 🎮 **Xbox kolu** | yön tuşu **sol ⬅** basılı tut + **B** | yön tuşu **sol ⬅** basılı tut + **X** |
+| 🎮 **PlayStation kolu** (DualSense, DualShock 4) | yön tuşu **sol ⬅** basılı tut + **Daire ○** | yön tuşu **sol ⬅** basılı tut + **Kare □** |
+| ⌨️ **PC (klavye)** | **Page Down** | **Page Up** |
+
+* Klavyedeki medya tuşları da çalışır (sonraki / önceki parça).
+* Tuşlar sadece TR Radyo çalarken ve oyun penceresi öndeyken çalışır.
+* Klavye tuşlarını `tr_radio.toml`'dan değiştirebilirsin (bkz. [Ayarlar](#ayarlar)).
+* Çarkta radyonun adı, çalan şarkı ve logosu değişir. Son dinlediğin radyo hatırlanır; TR Radyo'dan çıkınca yayın
+  10 saniye açık kalır (geri dönersen hemen çalar), sonra kapanır.
 
 ## Özellikler
 
@@ -75,19 +91,6 @@ Hepsi 22 Aralık 2026'da baştan sona (bağlantı, çözme, ses seviyesi, şark�
 İlk açılışta `mods` klasörüne `tr_radio.toml` (ayarlar) ve `tr_radio.log` (ne yaptığı) yazılır.
 
 **Kaldırmak için:** `mods` klasöründen `tr_radio.asi`'yi ve `tr_radio` ile başlayan dosyaları ve klasörü sil.
-
-## Kullanım
-
-TR Radyo çalarken radyo değiştirmek için:
-
-| | Sonraki radyo | Önceki radyo |
-| --- | --- | --- |
-| Xbox kumandası | yön tuşu **sol** basılı + **B** | yön tuşu **sol** basılı + **X** |
-| DualSense / DualShock 4 | yön tuşu **sol** basılı + **Daire** | yön tuşu **sol** basılı + **Kare** |
-| Klavye | **Page Down** ya da medya "sonraki" tuşu | **Page Up** ya da medya "önceki" tuşu |
-
-Çarktan TR Radyo'dan çıkınca yayın 10 saniye açık kalır (geri dönersen hemen çalar), sonra kapanır. Son dinlediğin
-radyo hatırlanır.
 
 ## Ayarlar
 
